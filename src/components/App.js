@@ -1,13 +1,58 @@
 
-import React from "react";
-import './../styles/App.css';
+import React, { useState } from "react";
 
-const App = () => {
+// Child Component
+function LoginForm({ isLoggedIn, onLogin }) {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    onLogin();
+  };
+
+  if (isLoggedIn) {
+    return <h2>Login Successful!</h2>;
+  }
+
   return (
-    <div>
-        {/* Do not remove the main div */}
-    </div>
-  )
+    <form onSubmit={handleSubmit}>
+      <h2>Login Form</h2>
+
+      <input
+        type="text"
+        placeholder="Enter Username"
+        required
+      />
+
+      <br /><br />
+
+      <input
+        type="password"
+        placeholder="Enter Password"
+        required
+      />
+
+      <br /><br />
+
+      <button type="submit">Login</button>
+    </form>
+  );
 }
 
-export default App
+// Parent Component
+function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+  };
+
+  return (
+    <div>
+      <LoginForm
+        isLoggedIn={isLoggedIn}
+        onLogin={handleLogin}
+      />
+    </div>
+  );
+}
+
+export default App;
